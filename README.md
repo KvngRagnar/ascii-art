@@ -1,167 +1,112 @@
-# ascii-art
-For rendering normal characters to their ascii form
+# Go ASCII Art Generator
 
+A command-line application written in **Go** that converts ordinary text into ASCII banner art using different banner styles.
 
-Ascii-art is a program which consists in receiving a string as an argument and outputting the string in a graphic representation using ASCII. Time to write big.
+The project supports three banner formats: **Standard**, **Shadow**, and **Thinkertoy**.
 
-What we mean by a graphic representation using ASCII, is to write the string received using ASCII characters, as you can see in the example below:
+## Features
 
-smiley face
+- Generate ASCII banner art from text input.
+- Support for Standard, Shadow, and Thinkertoy banner styles.
+- Load character representations from banner files.
+- Render text using the selected banner format.
+- Handle multiline input.
+- Process command-line arguments.
+- Validate user input.
+- Include unit tests using Go's built-in testing package.
 
-This project should handle an input with numbers, letters, spaces, special characters and \n.
+## Built With
 
-Take a look at the ASCII manual.
+- **Go**
+- Go standard library
+- File handling
+- Slices and loops
+- String processing
+- Go `testing` package
 
-Instructions
-Your project must be written in Go.
+## Getting Started
 
-The code must respect the good practices.
+### Prerequisites
 
-It is recommended to have test files for unit testing.
+- Go installed on your machine.
 
-Some banner files with a specific graphical template representation using ASCII will be given. The files are formatted in a way that is not necessary to change them.
+Check your installation:
 
-shadow
+```bash
+go version
+```
 
-standard
+### Installation
 
-thinkertoy
+Clone the repository:
 
-Banner Format
-Each character has a height of 8 lines.
+```bash
+git clone <YOUR-ASCII-ART-REPOSITORY-URL>
+```
 
-Characters are separated by a new line \n.
+Move into the repository directory:
 
-Here is an example of ' ', '!' and '"'(one dot represents one space) :
+```bash
+cd <REPOSITORY-DIRECTORY>
+```
 
+## Running the Application
 
-......
-......
-......
-......
-......
-......
-......
-......
+The application is designed to run from the command line.
 
-._..
-|.|.
-|.|.
-|.|.
-|_|.
-(_).
-....
-....
+```bash
+go run .
+```
 
-._._..
-(.|.).
-.V.V..
-......
-......
-......
-......
-......
-Usage
-student$ go run . "" | cat -e
-student$ go run . "\n" | cat -e
-$
-student$ go run . "Hello\n" | cat -e
- _    _          _   _          $
-| |  | |        | | | |         $
-| |__| |   ___  | | | |   ___   $
-|  __  |  / _ \ | | | |  / _ \  $
-| |  | | |  __/ | | | | | (_) | $
-|_|  |_|  \___| |_| |_|  \___/  $
-                                $
-                                $
-$
-student$ go run . "hello" | cat -e
- _              _   _          $
-| |            | | | |         $
-| |__     ___  | | | |   ___   $
-|  _ \   / _ \ | | | |  / _ \  $
-| | | | |  __/ | | | | | (_) | $
-|_| |_|  \___| |_| |_|  \___/  $
-                               $
-                               $
-student$ go run . "HeLlO" | cat -e
- _    _          _        _    ____   $
-| |  | |        | |      | |  / __ \  $
-| |__| |   ___  | |      | | | |  | | $
-|  __  |  / _ \ | |      | | | |  | | $
-| |  | | |  __/ | |____  | | | |__| | $
-|_|  |_|  \___| |______| |_|  \____/  $
-                                      $
-                                      $
-student$ go run . "Hello There" | cat -e
- _    _          _   _                 _______   _                           $
-| |  | |        | | | |               |__   __| | |                          $
-| |__| |   ___  | | | |   ___            | |    | |__     ___   _ __    ___  $
-|  __  |  / _ \ | | | |  / _ \           | |    |  _ \   / _ \ | '__|  / _ \ $
-| |  | | |  __/ | | | | | (_) |          | |    | | | | |  __/ | |    |  __/ $
-|_|  |_|  \___| |_| |_|  \___/           |_|    |_| |_|  \___| |_|     \___| $
-                                                                             $
-                                                                             $
-student$ go run . "1Hello 2There" | cat -e
-     _    _          _   _                         _______   _                           $
- _  | |  | |        | | | |                ____   |__   __| | |                          $
-/ | | |__| |   ___  | | | |   ___         |___ \     | |    | |__     ___   _ __    ___  $
-| | |  __  |  / _ \ | | | |  / _ \          __) |    | |    |  _ \   / _ \ | '__|  / _ \ $
-| | | |  | | |  __/ | | | | | (_) |        / __/     | |    | | | | |  __/ | |    |  __/ $
-|_| |_|  |_|  \___| |_| |_|  \___/        |_____|    |_|    |_| |_|  \___| |_|     \___| $
-                                                                                         $
-                                                                                         $
-student$ go run . "{Hello There}" | cat -e
-   __  _    _          _   _                 _______   _                           __    $
-  / / | |  | |        | | | |               |__   __| | |                          \ \   $
- | |  | |__| |   ___  | | | |   ___            | |    | |__     ___   _ __    ___   | |  $
-/ /   |  __  |  / _ \ | | | |  / _ \           | |    |  _ \   / _ \ | '__|  / _ \   \ \ $
-\ \   | |  | | |  __/ | | | | | (_) |          | |    | | | | |  __/ | |    |  __/   / / $
- | |  |_|  |_|  \___| |_| |_|  \___/           |_|    |_| |_|  \___| |_|     \___|  | |  $
-  \_\                                                                              /_/   $
-                                                                                         $
-student$ go run . "Hello\nThere" | cat -e
- _    _          _   _          $
-| |  | |        | | | |         $
-| |__| |   ___  | | | |   ___   $
-|  __  |  / _ \ | | | |  / _ \  $
-| |  | | |  __/ | | | | | (_) | $
-|_|  |_|  \___| |_| |_|  \___/  $
-                                $
-                                $
- _______   _                           $
-|__   __| | |                          $
-   | |    | |__     ___   _ __    ___  $
-   | |    |  _ \   / _ \ | '__|  / _ \ $
-   | |    | | | | |  __/ | |    |  __/ $
-   |_|    |_| |_|  \___| |_|     \___| $
-                                       $
-                                       $
-student$ go run . "Hello\n\nThere" | cat -e
- _    _          _   _          $
-| |  | |        | | | |         $
-| |__| |   ___  | | | |   ___   $
-|  __  |  / _ \ | | | |  / _ \  $
-| |  | | |  __/ | | | | | (_) | $
-|_|  |_|  \___| |_| |_|  \___/  $
-                                $
-                                $
-$
- _______   _                           $
-|__   __| | |                          $
-   | |    | |__     ___   _ __    ___  $
-   | |    |  _ \   / _ \ | '__|  / _ \ $
-   | |    | | | | |  __/ | |    |  __/ $
-   |_|    |_| |_|  \___| |_|     \___| $
-                                       $
-                                       $
-student$
-Allowed packages
-Only the standard Go packages are allowed
+Check the application's argument handling and usage instructions in the source code before supplying text or banner options. The exact command syntax should be documented here once confirmed against the current implementation.
 
-This project will help you learn about :
+## Banner Styles
 
-The Go file system(fs) API
+| Style | Description |
+|---|---|
+| Standard | A conventional ASCII banner style |
+| Shadow | A banner style with a shadow-like appearance |
+| Thinkertoy | An alternative stylized banner format |
 
-Data manipulation
+The banner files provide the character patterns used by the renderer.
 
+## Testing
+
+Run the Go test suite from the project root:
+
+```bash
+go test ./...
+```
+
+## What This Project Demonstrates
+
+- Reading banner data from files.
+- Working with strings, slices, loops, and indexes.
+- Rendering output from stored character patterns.
+- Handling multiline text.
+- Processing command-line arguments.
+- Validating input.
+- Writing unit tests with Go's standard testing tools.
+
+## Project Notes
+
+The application relies on its banner files to render the supported styles. Keep the banner data available in the expected project location when running the program.
+
+## Future Improvements
+
+- Add examples of generated output for each banner style.
+- Document the exact command-line interface and supported arguments.
+- Improve error messages for missing or invalid banner files.
+- Expand test coverage for multiline input and edge cases.
+- Add automated checks through GitHub Actions.
+
+## Author
+
+**Godwin Emaikwu**
+
+- GitHub: [@KvngRagnar](https://github.com/KvngRagnar)
+- LinkedIn: [Godwin Emaikwu](https://linkedin.com/in/godwin-emaikwu-61a58a245)
+
+---
+
+A practical Go project focused on file processing, text rendering, command-line development, and testing.
